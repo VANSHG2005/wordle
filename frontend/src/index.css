@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Theme tokens. Each theme is a set of CSS custom properties applied to
+   <html data-theme="...">. Tailwind colors (bg/surface/primary/accent/ink/
+   correct/present/absent) read from these variables - see tailwind.config.js
+   ========================================================================== */
+:root,
+[data-theme='light'] {
+  --color-background: #f6f4ee;
+  --color-surface: #ffffff;
+  --color-primary: #1b1f3b;
+  --color-accent: #f2a93b;
+  --color-text: #1b1f3b;
+  --color-correct: #3aa655;
+  --color-present: #d9a441;
+  --color-absent: #8a8a8e;
+}
+
+[data-theme='dark'] {
+  --color-background: #0f1115;
+  --color-surface: #1a1d24;
+  --color-primary: #f2a93b;
+  --color-accent: #7c6ff2;
+  --color-text: #f5f3ef;
+  --color-correct: #3aa655;
+  --color-present: #d9a441;
+  --color-absent: #3a3d46;
+}
+
+[data-theme='blue'] {
+  --color-background: #0b1e3d;
+  --color-surface: #122a52;
+  --color-primary: #8ecbff;
+  --color-accent: #ffb454;
+  --color-text: #e9f2ff;
+  --color-correct: #3aa655;
+  --color-present: #d9a441;
+  --color-absent: #264066;
+}
+
+[data-theme='cyberpunk'] {
+  --color-background: #0a0014;
+  --color-surface: #170027;
+  --color-primary: #f71735;
+  --color-accent: #00f0ff;
+  --color-text: #f5f0ff;
+  --color-correct: #00f0ff;
+  --color-present: #f71735;
+  --color-absent: #3a2a4d;
+}
+
+[data-theme='neon'] {
+  --color-background: #0d0d0d;
+  --color-surface: #1a1a1a;
+  --color-primary: #39ff14;
+  --color-accent: #ff10f0;
+  --color-text: #ffffff;
+  --color-correct: #39ff14;
+  --color-present: #fff01f;
+  --color-absent: #2e2e2e;
+}
+
+[data-theme='forest'] {
+  --color-background: #101f14;
+  --color-surface: #1b331f;
+  --color-primary: #8fd19e;
+  --color-accent: #d9a441;
+  --color-text: #eaf4ec;
+  --color-correct: #4c9a5b;
+  --color-present: #d9a441;
+  --color-absent: #2c4a32;
+}
+
+[data-theme='ocean'] {
+  --color-background: #04202c;
+  --color-surface: #0a3646;
+  --color-primary: #5fd5c4;
+  --color-accent: #f2a93b;
+  --color-text: #e7f7f4;
+  --color-correct: #2fa98c;
+  --color-present: #f2a93b;
+  --color-absent: #0f4557;
+}
+
+[data-theme='sunset'] {
+  --color-background: #2b0f1e;
+  --color-surface: #43152b;
+  --color-primary: #ff8a5b;
+  --color-accent: #ffd37a;
+  --color-text: #fff1e6;
+  --color-correct: #4c9a5b;
+  --color-present: #ffd37a;
+  --color-absent: #5a2438;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+/* Slim, theme-aware scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-absent); border-radius: 999px; }
+
+/* Visible focus ring everywhere for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Tile flip: children rotate individually with staggered delay via inline style */
+.tile-flip {
+  animation: tileFlip 0.55s ease forwards;
+}
+@keyframes tileFlip {
+  0% { transform: rotateX(0deg); }
+  50% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+.glass {
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
